@@ -26,7 +26,7 @@ public class Main {
             int choice = readChoice();
 
             switch (choice) {
-                case 1 -> showContacts();
+                case 1 -> showContactList();
                 case 2 -> showSpecificContact();
                 case 3 -> addContact();
                 case 4 -> editContact();
@@ -89,23 +89,23 @@ public class Main {
         IO.println("Kontakten har lagts till");
     }
 
-    private void showContacts() {
+    // Visar en lista av alla kontaker med deras kontakt-ID + namn
+    // For-loop går igenom ArrayList och visar ID från 1 istället för 0
+    private void showContactList(){
+        // Kontrollerar om kontaktlistan är tom.
         if (contacts.isEmpty()) {
             IO.println("Kontaktboken är tom.");
+            IO.println("");
             return;
         }
 
-        for (int i = 0; i < contacts.size(); i++) {
+        for (int i = 0; i < contacts.size(); i++){
             Contact contact = contacts.get(i);
-            IO.println("-------------");
-            // ArrayList börjar på 0 därför i + 1 för att första kontakten ska få ID:1
             IO.println("Kontakt-ID: " + (i + 1));
             IO.println("Namn: " + contact.getName());
-            IO.println("E-post: " + contact.getEmail());
-            IO.println("Telefonnummer: " + contact.getPhoneNumber());
+            IO.println("-------------");
         }
     }
-
     private void showSpecificContact() {
         Contact contact = selectedContact();
 
@@ -126,9 +126,10 @@ public class Main {
     private Contact selectedContact() {
         if (contacts.isEmpty()) {
             IO.println("Kontaktboken är tom.");
+            IO.println("");
             return null;
         }
-        showContacts();
+        showContactList();
         IO.println("Välj en kontakt via kontakt-ID:");
 
         int choice = readChoice();
