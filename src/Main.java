@@ -13,16 +13,17 @@ public class Main {
     private Scanner scanner = new Scanner(System.in);
 
     private Path file = Path.of("Contacts.json");
+    // setPrettyPrinting gör så att filen får radbrytningar och blir lättare att läsa
     private Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
     void main() {
+        // Läser in sparade kontakter innan menyn visas
         loadContacts();
         boolean running = true;
 
         while (running) {
             showMenu();
             int choice = readChoice();
-
 
             switch (choice) {
                 case 1 -> showContacts();
@@ -39,8 +40,8 @@ public class Main {
     private int readChoice() {
         try {
             return Integer.parseInt(scanner.nextLine());
-        } catch (NumberFormatException e) {
-            return -1;
+        } catch (NumberFormatException e) { // parseInt ger fel när texten inte är heltal
+            return -1; // -1 är inget giltigt val så det fångas av default
         }
     }
 
@@ -60,6 +61,7 @@ public class Main {
         IO.println("Namn:");
         String name = scanner.nextLine();
 
+        // isBlank kollar om namnet är tomt eller bara mellanslag
         while (name.isBlank()) {
             IO.println("Namn får inte lämnas tomt, försök igen!");
             name = scanner.nextLine();
@@ -80,8 +82,9 @@ public class Main {
             IO.println("Telefonnummer får inte lämnas tomt, försök igen!");
             phoneNumber = scanner.nextLine();
         }
-
+        // Skapar ett nytt Contact objekt och lägger till det i kontaktlistan.
         contacts.add(new Contact(name, email, phoneNumber));
+        // Sparar kontakten vid varje ändring
         saveContacts();
         IO.println("Kontakten har lagts till");
     }
@@ -95,6 +98,7 @@ public class Main {
         for (int i = 0; i < contacts.size(); i++) {
             Contact contact = contacts.get(i);
             IO.println("-------------");
+            // ArrayList börjar på 0 därför i + 1 för att första kontakten ska få ID:1
             IO.println("Kontakt-ID: " + (i + 1));
             IO.println("Namn: " + contact.getName());
             IO.println("E-post: " + contact.getEmail());
@@ -118,6 +122,7 @@ public class Main {
         IO.println("Telefonnummer: " + contact.getPhoneNumber());
     }
 
+    // Användaren väljer kontakt via kontakt-ID
     private Contact selectedContact() {
         if (contacts.isEmpty()) {
             IO.println("Kontaktboken är tom.");
@@ -132,6 +137,7 @@ public class Main {
             IO.println("Kontakten finns inte");
             return null;
         }
+        // ID 1 motsvarar index 0 i listan.
         return contacts.get(choice - 1);
     }
 
@@ -142,6 +148,7 @@ public class Main {
             return;
         }
 
+        // Tar bort den valda kontakten från listan.
         contacts.remove(contact);
         saveContacts();
         IO.println(contact.getName() + " har tagits bort.");
@@ -156,6 +163,8 @@ public class Main {
         IO.println("Kontaktuppgifter");
         printContact(contact);
 
+        // Lämnas fältet tomt så behålls gamla värdet
+        // Setter anropas bara om något skrivits
         IO.println("Nytt namn (Klicka enter för att behålla nuvarande namn)");
         String name = scanner.nextLine();
         if (!name.isBlank()) {
@@ -177,7 +186,7 @@ public class Main {
         saveContacts();
     }
 
-
+    // Sparar listan till JSON
     void saveContacts() {
         try {
             Files.writeString(file, gson.toJson(contacts));
@@ -186,6 +195,7 @@ public class Main {
         }
     }
 
+    // Läser in kontakter från JSON vid start
     void loadContacts() {
         if (!Files.exists(file)) {
             return;
@@ -193,12 +203,15 @@ public class Main {
 
         try {
             String text = Files.readString(file);
+            // Contact[].class talar om för Gson att JSON ska bli array av Contact
             Contact[] array = gson.fromJson(text, Contact[].class);
+            if (array == null) {
+                return;
+            }
             for (Contact contact : array) {
                 contacts.add(contact);
-            }
-
-            } catch(IOException e){
+                }
+         } catch(IOException e) {
                 IO.println("Kunde inte läsa filen");
 
             }
