@@ -140,6 +140,7 @@ public class Main {
 
         if (choice < 1 || choice > contacts.size()) {
             IO.println("Kontakten finns inte");
+            IO.println();
             return null;
         }
         // ID 1 motsvarar index 0 i listan.
