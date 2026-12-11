@@ -36,7 +36,6 @@ public class Main {
                 default -> IO.println("Ogiltigt val, försök igen!");
 
             }
-            IO.println();
         }
     }
 
