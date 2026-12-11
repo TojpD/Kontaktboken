@@ -34,8 +34,9 @@ public class Main {
                 case 5 -> removeContact();
                 case 6 -> running = false;
                 default -> IO.println("Ogiltigt val, försök igen!");
-            }
 
+            }
+            IO.println();
         }
     }
 
