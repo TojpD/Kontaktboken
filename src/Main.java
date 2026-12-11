@@ -24,6 +24,7 @@ public class Main {
         while (running) {
             showMenu();
             int choice = readChoice();
+            IO.println();
 
             switch (choice) {
                 case 1 -> showContactList();
@@ -34,6 +35,7 @@ public class Main {
                 case 6 -> running = false;
                 default -> IO.println("Ogiltigt val, försök igen!");
             }
+
         }
     }
 
@@ -87,6 +89,7 @@ public class Main {
         // Sparar kontakten vid varje ändring
         saveContacts();
         IO.println("Kontakten har lagts till");
+        IO.println();
     }
 
     // Visar en lista av alla kontaker med deras kontakt-ID + namn
@@ -113,6 +116,7 @@ public class Main {
             return;
         }
         printContact(contact);
+        IO.println();
     }
 
     private void printContact(Contact contact) {
@@ -153,6 +157,7 @@ public class Main {
         contacts.remove(contact);
         saveContacts();
         IO.println(contact.getName() + " har tagits bort.");
+        IO.println();
     }
 
     private void editContact() {
@@ -184,6 +189,7 @@ public class Main {
             contact.setPhoneNumber(phoneNumber);
         }
         IO.println("Kontakten har uppdaterats");
+        IO.println();
         saveContacts();
     }
 
